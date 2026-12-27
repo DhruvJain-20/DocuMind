@@ -10,6 +10,16 @@ const userSchema = new mongoose.Schema({
     password : {
         type : Number,
         required : true
+    },
+    isEmailVerified : {
+        type : Boolean,
+        default : false
+    },
+    emailOTP: {
+    type: String
+    },
+    emailOTPExpiry: {
+    type: Date
     }
 },{timestamps : true})
 
