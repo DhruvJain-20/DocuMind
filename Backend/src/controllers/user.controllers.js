@@ -120,4 +120,29 @@ const verifyOTP = async (req, res) => {
     }
 };
 
-export {registerUser,sendOTP,verifyOTP}
+const loginUser = asyncHandler(async (req,res) => {
+    //Algorithm :
+    //Get email and password
+    //Check if any field is empty
+    //Find user
+    //Check if user exist
+    //Check if password is correct
+    const {email,password} = req.body
+    if(email === "" || password === "")
+    {
+        throw new ApiError(400,"All fields are required")
+    }
+    const user = await User.findOne({email})
+    if(!user)
+    {
+        throw new ApiError(404,"User not found")
+    }
+    if(user.password != password)
+    {
+        throw new ApiError(401,"Incorrect password")
+    }
+    const userLoggedIn = await User.findById(user._id).select("-password")
+    return res.status(200).json(new ApiResponse(200,userLoggedIn,"User logged in successfully"))
+})
+
+export {registerUser,sendOTP,verifyOTP,loginUser}

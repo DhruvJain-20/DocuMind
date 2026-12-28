@@ -41,6 +41,24 @@ async function registerUser() {
     }
 }
 
+async function resendOTP() {
+    try {
+        const email = sessionStorage.getItem("email")
+        const response = await fetch(SEND_OTP_URL,{
+            method : "POST",
+            headers : {
+                "Content-Type" : "application/json"
+            },
+            body : JSON.stringify({
+                email : email
+            })
+        })
+        const data = await response.json()
+        alert(data.message)
+    } catch (error) {
+        console.log("Error : ",error)
+    }
+}
 
 async function verifyOTP() {
     const o1 = document.getElementById('o1').value
@@ -84,3 +102,13 @@ if(otpButton)
     otpButton.addEventListener('click',verifyOTP)
 }
 
+const reOtp = document.getElementById('resend')
+
+if(reOtp)
+{
+    reOtp.addEventListener('click',resendOTP)
+}
+
+document.getElementById('already').addEventListener('click',()=>{
+    window.location.href = 'login.html'
+})
