@@ -145,4 +145,26 @@ const loginUser = asyncHandler(async (req,res) => {
     return res.status(200).json(new ApiResponse(200,userLoggedIn,"User logged in successfully"))
 })
 
-export {registerUser,sendOTP,verifyOTP,loginUser}
+const changePassword = asyncHandler(async (req,res) => {
+    //Algorithm :
+    //Get email and new password
+    //Check is email or password is empty
+    //Check is user exists
+    //Change password
+    const {email,newPassword} = req.body
+    if(email === "" || newPassword === "")
+    {
+        throw new ApiError(400,"All fields are required")
+    }
+    const user = await User.findOne({email})
+    if(!user)
+    {
+        throw new ApiError(404,"User not found")
+    }
+    user.password = newPassword
+    await user.save()
+    const u = await User.findById(user._id).select('-password')
+    return res.status(200).json(new ApiResponse(200,u,"Password changed successfully"))
+})
+
+export {registerUser,sendOTP,verifyOTP,loginUser,changePassword}

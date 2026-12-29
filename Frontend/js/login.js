@@ -22,3 +22,8 @@ async function loginUser()
     }
 }
 login.addEventListener('click',loginUser)
+
+document.getElementById("reg").addEventListener('click',()=>{
+    window.location.href = "register.html"
+})
+
