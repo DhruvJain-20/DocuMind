@@ -108,7 +108,3 @@ if(reOtp)
 {
     reOtp.addEventListener('click',resendOTP)
 }
-
-document.getElementById('already').addEventListener('click',()=>{
-    window.location.href = 'login.html'
-})

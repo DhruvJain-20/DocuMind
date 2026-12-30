@@ -51,11 +51,11 @@ const sendOTP = async (req, res) => {
                 message: "User not found"
             });
         }
-        if (user.isEmailVerified) {
-            return res.status(400).json({
-                message: "Email already verified"
-            });
-        }
+        // if (user.isEmailVerified) {
+        //     return res.status(400).json({
+        //         message: "Email already verified"
+        //     });
+        // }
         const otp = generateOTP();
         user.emailOTP = otp;
         user.emailOTPExpiry = Date.now() + 5 * 60 * 1000;
@@ -101,7 +101,7 @@ const verifyOTP = async (req, res) => {
                 message: "OTP has expired"
             });
         }
-        if (otp !== user.emailOTP) {
+        if (otp != user.emailOTP) {
             return res.status(400).json({
                 message: "Invalid OTP"
             });

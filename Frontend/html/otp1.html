@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind</title>
+    <link rel="stylesheet" href="../css/otp.css">
+</head>
+<body>
+    <div class="otp-container">
+  <h1>Enter Verification Code</h1>
+  <p class="otp-description">We've sent a 4-digit code to your email.</p>
+
+  <form class="otp-form">
+    <div class="otp-inputs">
+      <input type="text" maxlength="1" id="o1" required>
+      <input type="text" maxlength="1" id="o2" required>
+      <input type="text" maxlength="1" id="o3" required>
+      <input type="text" maxlength="1" id="o4" required>
+    </div>
+
+    <button type="button" class="otp-button">Verify</button>
+  </form>
+
+  <p class="otp-resend">Didn't get the code? <a href="#" id="resend">Resend</a></p>
+</div>
+
+    <script src="../js/forgotPassword.js"></script>
+</body>
+</html>
