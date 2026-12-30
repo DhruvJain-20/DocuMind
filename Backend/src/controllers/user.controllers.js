@@ -137,7 +137,8 @@ const loginUser = asyncHandler(async (req,res) => {
     {
         throw new ApiError(404,"User not found")
     }
-    if(user.password != password)
+    const isCorrect = await user.isPasswordCorrect(password)
+    if(!isCorrect)
     {
         throw new ApiError(401,"Incorrect password")
     }
@@ -162,7 +163,7 @@ const changePassword = asyncHandler(async (req,res) => {
         throw new ApiError(404,"User not found")
     }
     user.password = newPassword
-    await user.save()
+    await user.save({validateBeforeSave : false})
     const u = await User.findById(user._id).select('-password')
     return res.status(200).json(new ApiResponse(200,u,"Password changed successfully"))
 })
