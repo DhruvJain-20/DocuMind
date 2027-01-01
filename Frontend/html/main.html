@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocuMind</title>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header (Fixed) -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">D</div>
+        <span class="brand-name">DocuMind</span>
+      </div>
+
+      <button type="button" class="profile-btn">
+        <span class="avatar">DJ</span>
+        <span>Profile</span>
+        <span class="chevron" aria-hidden="true">&#9662;</span>
+      </button>
+    </header>
+
+    <!-- Main 2-Column Layout -->
+    <div class="workspace-grid">
+      <!-- Left Vertical History Sidebar -->
+      <aside class="history-sidebar">
+        <!-- Fixed New Chat Box at Top Left -->
+        <div class="sidebar-header">
+          <button type="button" class="new-chat-btn">+ New Chat</button>
+        </div>
+
+        <!-- Independently Scrollable History List -->
+        <nav class="history-nav" aria-label="Chat history">
+          <div class="history-group">
+            <span class="history-label">Today</span>
+            <ul class="history-list">
+              <li>
+                <button type="button" class="history-item active">Q3 Vendor Agreement Terms</button>
+              </li>
+              <li>
+                <button type="button" class="history-item">SOC2 Access Controls</button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="history-group">
+            <span class="history-label">Previous 7 Days</span>
+            <ul class="history-list">
+              <li>
+                <button type="button" class="history-item">Product Roadmap Milestones</button>
+              </li>
+              <li>
+                <button type="button" class="history-item">Onboarding Policy Summary</button>
+              </li>
+              <li>
+                <button type="button" class="history-item">2026 Renewal Clauses</button>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Right ChatGPT-Style Chat Area -->
+      <main class="chat-main">
+        <!-- Independently Scrollable Chat Messages -->
+        <section class="chat-scroll">
+          <div class="chat-thread">
+            <!-- User Message (Right) -->
+            <div class="msg-row user-row">
+              <div class="user-bubble">
+                <p>What are the termination notice requirements and early exit penalties in the Q3 Vendor Agreement?</p>
+              </div>
+            </div>
+
+            <!-- AI Answer (Left) -->
+            <div class="msg-row ai-row">
+              <div class="ai-avatar" aria-hidden="true">D</div>
+              <article class="ai-card">
+                <p>Based on <strong>Q3_Vendor_Agreement.pdf</strong>, here are the termination terms:</p>
+                <ul>
+                  <li><strong>Convenience notice:</strong> <strong>60 days'</strong> prior written notice is required (Section 8.2).</li>
+                  <li><strong>Early exit fee:</strong> Ending before Month 12 incurs <strong>15%</strong> of the remaining annual commitment (<strong>$4,200</strong> on the $28,000 tier).</li>
+                  <li><strong>Cure period:</strong> Material breach allows <strong>30 days</strong> to cure after written notice (Section 8.1).</li>
+                </ul>
+                <div class="sources-row">
+                  <span class="sources-label">Sources:</span>
+                  <span class="source-chip">Q3_Vendor_Agreement.pdf &middot; p. 11</span>
+                  <span class="source-chip">Q3_Vendor_Agreement.pdf &middot; p. 12</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- User Message (Right) -->
+            <div class="msg-row user-row">
+              <div class="user-bubble">
+                <p>Does the agreement auto-renew after the initial term?</p>
+              </div>
+            </div>
+
+            <!-- AI Answer (Left) -->
+            <div class="msg-row ai-row">
+              <div class="ai-avatar" aria-hidden="true">D</div>
+              <article class="ai-card">
+                <p>Yes. It auto-renews for successive <strong>12-month</strong> terms unless written non-renewal notice is sent at least <strong>45 days</strong> before expiration (Section 3.1).</p>
+                <div class="sources-row">
+                  <span class="sources-label">Source:</span>
+                  <span class="source-chip">Q3_Vendor_Agreement.pdf &middot; p. 4</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Fixed Bottom Composer: Query + Upload + Drag & Drop -->
+        <div class="composer-wrap">
+          <form class="composer-box" id="composerBox" enctype="multipart/form-data">
+            <div class="attached-files">
+              <span class="file-chip">Q3_Vendor_Agreement.pdf</span>
+            </div>
+
+            <textarea
+              id="queryInput"
+              rows="2"
+              placeholder="Ask a question or drag &amp; drop documents here..."
+              aria-label="Ask a question about your documents"
+            ></textarea>
+
+            <div class="composer-footer">
+              <div class="upload-controls">
+                <label class="upload-btn">
+                  <input type="file" id="fileInput" accept=".pdf,.docx,.txt" multiple hidden name="uploadedFile">
+                  <span>&#128206; Upload Document</span>
+                </label>
+                <span class="drop-hint">or drag &amp; drop PDF, DOCX, TXT</span>
+              </div>
+
+              <button type="submit" class="send-btn">Send &uarr;</button>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/main.js"></script>
+</body>
+</html>

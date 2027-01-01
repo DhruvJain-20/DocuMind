@@ -17,7 +17,7 @@ async function registerUser() {
             })
         })
         const data = await response.json()
-        alert(data.message)
+        // alert(data.message)
         if(response.ok) {
             const otpResponse = await fetch(SEND_OTP_URL,{
                 method : 'POST',
@@ -29,7 +29,7 @@ async function registerUser() {
                 })
             })
             const otpData = await otpResponse.json()
-            alert(otpData.message)
+            // alert(otpData.message)
             if(otpResponse.ok)
             {
                 sessionStorage.setItem("email", email)
@@ -54,7 +54,7 @@ async function resendOTP() {
             })
         })
         const data = await response.json()
-        alert(data.message)
+        // alert(data.message)
     } catch (error) {
         console.log("Error : ",error)
     }
@@ -79,9 +79,10 @@ async function verifyOTP() {
             })
         })
         const data = await response.json()
-        alert(data.message)
+        // alert(data.message)
         if(response.ok) {
             sessionStorage.removeItem("email")
+            window.location.href = 'main.html'
         }
     } catch (error) {
         console.log("Error : ",error)

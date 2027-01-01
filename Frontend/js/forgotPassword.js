@@ -18,7 +18,7 @@ async function sendOTP() {
             })
         })
         const data = await response.json()
-        alert(data.message)
+        // alert(data.message)
         if(response.ok)
         {
             window.location.href = 'otp1.html'
@@ -48,7 +48,7 @@ async function verifyOTP() {
             })
         })
         const data = await response.json()
-        alert(data.message)
+        // alert(data.message)
         if(response.ok) {
             const newPassword = sessionStorage.getItem('newPassword')
             const response1 = await fetch(FORGET_URL,{
@@ -62,11 +62,12 @@ async function verifyOTP() {
                 })
             })
             const data1 = await response1.json()
-            alert(data1.message)
+            // alert(data1.message)
             if(response1.ok)
             {
                 sessionStorage.removeItem("newPassword")
                 sessionStorage.removeItem("email")
+                window.location.href = 'login.html'
             }
         }
     } catch (error) {
@@ -87,7 +88,7 @@ async function resendOTP() {
             })
         })
         const data = await response.json()
-        alert(data.message)
+        // alert(data.message)
     } catch (error) {
         console.log("Error : ",error)
     }

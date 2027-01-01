@@ -16,7 +16,11 @@ async function loginUser()
             })
         })
         const data = await response.json()
-        alert(data.message)
+        // alert(data.message)
+        if(response.ok)
+        {
+            window.location.href = 'main.html'
+        }
     } catch (error) {
         console.log("Error : ",error)
     }
